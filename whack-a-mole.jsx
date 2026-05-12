@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from "react";
+import { Analytics } from "@vercel/analytics/react";
 
 const HOLES = 9;
 
@@ -595,6 +596,7 @@ export default function WhackAMole() {
           20%, 100% { transform: translate(100%, 100%) rotate(-45deg); }
         }
       `}</style>
+      <Analytics />
     </div>
   );
 }
