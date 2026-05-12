@@ -77,7 +77,7 @@ const playSound = (type) => {
   }
 };
 
-const INITIAL_SPEED = 1000;
+const INITIAL_SPEED = 900;
 const MIN_SPEED = 300;
 const LEVEL_TIME = 15; // Seconds per level
 const SCORE_TARGET = (level) => 5 + (level * 3); // Score needed to progress
@@ -369,7 +369,7 @@ export default function WhackAMole() {
 
     setActiveHoles(prev => [...prev, ...toSpawn]);
     
-    const currentSpeed = Math.max(MIN_SPEED, INITIAL_SPEED - (level * 50));
+    const currentSpeed = Math.max(MIN_SPEED, INITIAL_SPEED - (level * 60));
     
     // Synchronized removal for the group to ensure they sink together
     setTimeout(() => {
@@ -403,7 +403,7 @@ export default function WhackAMole() {
   useEffect(() => {
     if (!running) return;
     
-    const spawnRate = Math.max(400, 1200 - (level * 100));
+    const spawnRate = Math.max(300, 1000 - (level * 100));
     const si = setInterval(spawnMole, spawnRate);
     
     const t = setInterval(() => {
