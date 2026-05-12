@@ -87,7 +87,7 @@ const Mole = ({ state }) => {
   const isHit = state === 'hit';
   let translateY = isHidden ? 70 : isHit ? 10 : 0;
   return (
-    <svg width="80" height="80" viewBox="0 0 100 100" style={{ 
+    <svg width="100%" height="auto" viewBox="0 0 100 100" style={{ 
       transform: `translateY(${translateY}px)`, 
       transition: isHidden ? 'transform 0.15s ease-in' : 'transform 0.1s cubic-bezier(0.34,1.4,0.64,1)', 
       overflow: 'visible' 
@@ -123,7 +123,7 @@ const Mole = ({ state }) => {
 };
 
 const HoleBack = () => (
-  <svg width="120" height="60" viewBox="0 0 120 60" style={{ position: 'absolute', bottom: -5, zIndex: 1 }}>
+  <svg width="100%" height="auto" viewBox="0 0 120 60" style={{ position: 'absolute', bottom: -5, zIndex: 1 }}>
     <path d="M 5 30 C 5 0, 115 0, 115 30 C 115 60, 5 60, 5 30 Z" fill="#4A2A14" />
     <path d="M 10 32 C 10 7, 110 7, 110 32 C 110 57, 10 57, 10 32 Z" fill="#3E2312" />
     <path d="M 15 34 C 15 14, 105 14, 105 34 C 105 54, 15 54, 15 34 Z" fill="#1A0A00" />
@@ -131,7 +131,7 @@ const HoleBack = () => (
 );
 
 const HoleFront = () => (
-  <svg width="120" height="60" viewBox="0 0 120 60" style={{ position: 'absolute', bottom: -5, zIndex: 3, pointerEvents: 'none' }}>
+  <svg width="100%" height="auto" viewBox="0 0 120 60" style={{ position: 'absolute', bottom: -5, zIndex: 3, pointerEvents: 'none' }}>
     <path d="M 10 35 C 30 20, 90 20, 110 35 C 105 60, 15 60, 10 35 Z" fill="#6A3B1B" />
     <path d="M 15 40 C 35 28, 85 28, 105 40 C 95 55, 25 55, 15 40 Z" fill="#4A2A14" />
     <circle cx="25" cy="45" r="4" fill="#3E2312" />
@@ -148,14 +148,14 @@ function Hole({ active, whacked, missed, onClick }) {
 
   return (
     <div onClick={onClick} style={{
-      width: "clamp(80px, 25vw, 120px)", 
-      height: "clamp(70px, 20vw, 100px)",
+      width: "100%", 
+      aspectRatio: "1.2 / 1",
       position: "relative",
       display: "flex", alignItems: "flex-end", justifyContent: "center",
       cursor: 'inherit'
     }}>
       <HoleBack />
-      <div style={{ position: 'absolute', bottom: 10, width: 100, height: 85, zIndex: 2, pointerEvents: 'none', overflow: 'hidden' }}>
+      <div style={{ position: 'absolute', bottom: '12%', width: '85%', height: '85%', zIndex: 2, pointerEvents: 'none', overflow: 'hidden' }}>
         <div style={{ width: '100%', height: '100%', display: 'flex', justifyContent: 'center' }}>
           <Mole state={state} />
         </div>
@@ -463,14 +463,20 @@ export default function WhackAMole() {
 
   return (
     <div style={{
-      minHeight: "100vh",
+      minHeight: "100dvh",
+      width: "100%",
       background: "#E07830",
       display: "flex", alignItems: "center", justifyContent: "center",
       fontFamily: "'Bebas Neue', cursive",
-      flexDirection: "column", gap: "clamp(10px, 4vw, 30px)", padding: "10px",
-      cursor: running ? "none" : "auto", userSelect: "none",
+      flexDirection: "column", 
+      gap: "clamp(10px, 3vh, 30px)", 
+      padding: "20px",
+      boxSizing: "border-box",
+      cursor: running ? "none" : "auto", 
+      userSelect: "none",
       touchAction: "none", // Prevent scrolling on mobile while playing
-      overflow: "hidden"
+      overflow: "hidden",
+      position: "relative"
     }}>
       <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet" />
       {done && levelPassed && <Confetti />}
@@ -510,10 +516,14 @@ export default function WhackAMole() {
       </div>
 
       <div style={{
-        display: "grid", gridTemplateColumns: "repeat(3, clamp(80px, 25vw, 120px))", gap: "clamp(8px, 3vw, 16px)",
-        padding: "clamp(15px, 5vw, 30px) clamp(20px, 7vw, 40px)",
+        display: "grid", 
+        gridTemplateColumns: "repeat(3, 1fr)", 
+        gap: "clamp(8px, 2vw, 16px)",
+        width: "min(100%, 450px)",
+        padding: "clamp(15px, 4vw, 30px)",
         background: "rgba(184, 91, 26, 0.2)",
         borderRadius: "32px",
+        boxSizing: "border-box"
       }}>
         {Array.from({ length: HOLES }).map((_, i) => (
           <Hole key={i} active={activeHoles.includes(i)} whacked={whackedHoles.includes(i)} missed={missed === i} onClick={() => whack(i)} />
